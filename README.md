@@ -1,4 +1,4 @@
-P-lite is an experimental database I build for learning purposes.
+Gunr(Guh-nah) is an experimental database I build for learning purposes.
 It has a database storage engine and its own custom syntax.
 
 ## SYNTAX
@@ -9,3 +9,6 @@ It has a database storage engine and its own custom syntax.
 	)
 
 ```
+
+
+*** WORK IN PROGRESS
