@@ -5,6 +5,10 @@
 #include <string>
 #include <variant>
 #include <vector>
+#include <fstream>
+#include <iostream>
+#include <memory>
+#include <filesystem>
 
 typedef std::pair<std::string, DataType> *arguments;
 using cellValue = std::variant<int, std::string, char, bool>;
@@ -37,6 +41,22 @@ public:
 	//
 	bool create_table(std::string &table_name, std::vector<ColumnDefinition> &columns);
 	void print_table(const std::string table_name) const;
+};
+
+// io file reader
+// to write the contentents of a file and read_them
+class DatabaseIO
+{
+private:
+	std::fstream database;
+	const uint64_t page_size;
+
+public:
+	bool open_database(const std::filesystem::path &db_path);
+
+	// read raw bytes from the database into a buffer
+	bool read_at(int offset, std::byte *destination, std::size_t length);
+	bool write_at(int offset, const std::byte *source, std::size_t length);
 };
 
 #endif
